@@ -17,7 +17,7 @@
   --text-on-brand-muted: #D9D3EA;
   --text-positive: #35644B;
   --text-danger: #99463C;
-  --surface-canvas: var(--color-pearl);
+  --surface-canvas: var(--canvas-base);
   --surface-card: var(--color-white);
   --surface-finance: var(--color-white);
   --surface-glass: rgb(255 255 255 / 82%);
@@ -49,7 +49,19 @@
   --metric-spending-bg: linear-gradient(145deg, var(--color-white), color-mix(in srgb, var(--color-orchid) 10%, var(--color-white)));
   --metric-cashflow-bg: linear-gradient(145deg, color-mix(in srgb, var(--color-periwinkle) 25%, var(--color-white)), color-mix(in srgb, var(--color-periwinkle) 58%, var(--color-white)));
   --metric-budget-bg: var(--color-white);
-  --canvas-dot: rgb(48 45 66 / 4%);
+  /* Page background glow (owner-approved 2026-12-06): soft peach / sky / aqua, matched to the owner's
+     reference image. Background only; brand, cards, buttons and text keep the Iris palette. */
+  --canvas-base: #D2DDDB;
+  --canvas-peach: #EEC5A4;
+  --canvas-sand: #E3D7BC;
+  --canvas-sky: #B1D9EE;
+  --canvas-mist: #BDCFE4;
+  --canvas-aqua: #ACE0E7;
+  --canvas-sage: #DFE8D6;
+  --canvas-mauve: #CFCAD3;
+  /* Muted text placed directly on the canvas: passes 4.5:1 on its darkest patch (4.71:1). */
+  --text-on-canvas-muted: #57516A;
+  --canvas-dot: rgb(48 45 66 / 6%);
   --canvas-grid: 12px;
   --texture-mask: #000;
 

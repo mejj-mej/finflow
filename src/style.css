@@ -5,11 +5,18 @@ body { margin: 0; min-width: 320px; }
 body::before {
   content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
   background:
-    radial-gradient(ellipse at 53% 43%, color-mix(in srgb, var(--color-pearl) 92%, transparent) 12%, transparent 68%),
-    radial-gradient(ellipse at 102% -8%, color-mix(in srgb, var(--color-periwinkle) 44%, transparent), transparent 46%),
-    radial-gradient(ellipse at 12% 108%, color-mix(in srgb, var(--color-periwinkle) 25%, transparent), transparent 42%),
-    radial-gradient(ellipse at 108% 74%, color-mix(in srgb, var(--color-orchid) 12%, transparent), transparent 40%),
-    radial-gradient(ellipse at -18% 16%, color-mix(in srgb, var(--color-coral) 12%, transparent), transparent 40%),
+    radial-gradient(ellipse 32% 48% at 0% 0%, var(--canvas-peach) 15%, transparent 80%),
+    radial-gradient(ellipse 30% 36% at 37% 104%, var(--canvas-peach) 25%, transparent 80%),
+    radial-gradient(ellipse 26% 36% at 80% 104%, var(--canvas-peach) 25%, transparent 80%),
+    radial-gradient(ellipse 22% 30% at 58% 100%, var(--canvas-sand) 20%, transparent 80%),
+    radial-gradient(ellipse 18% 30% at 21% 70%, var(--canvas-mauve), transparent 80%),
+    radial-gradient(ellipse 48% 52% at 54% -6%, var(--canvas-sky) 15%, transparent 78%),
+    radial-gradient(ellipse 24% 34% at 82% 8%, var(--canvas-mist), transparent 80%),
+    radial-gradient(ellipse 22% 48% at 103% 60%, var(--canvas-aqua) 10%, transparent 78%),
+    radial-gradient(ellipse 22% 50% at -3% 60%, var(--canvas-mist) 10%, transparent 78%),
+    radial-gradient(ellipse 16% 24% at 3% 98%, var(--canvas-mist), transparent 80%),
+    radial-gradient(ellipse 34% 36% at 30% 42%, var(--canvas-mist), transparent 78%),
+    radial-gradient(ellipse 34% 30% at 62% 64%, var(--canvas-sage) 10%, transparent 78%),
     var(--surface-canvas);
 }
 /* Static, masked texture in open canvas areas; finance surfaces cover it. */
@@ -130,6 +137,8 @@ td button { font-size: var(--type-label); padding: .5rem .9rem; }
 .notice { border: 1px solid var(--border-soft); border-radius: 13px; padding: 14px 18px; margin: 16px 0; background: var(--surface-subtle); color: var(--text-primary); font-size: var(--type-label); line-height: 1.7; overflow-wrap: anywhere; }
 .panel p { max-width: 68ch; color: var(--text-muted); font-size: var(--type-body); line-height: 1.8; }
 footer { color: var(--text-muted); font-size: var(--type-caption); text-align: center; margin-top: 32px; line-height: 1.8; }
+/* Text sitting directly on the page background (not in a card) uses the darker on-canvas muted shade. */
+header .eyebrow, header .muted, main > .muted, footer { color: var(--text-on-canvas-muted); }
 .pagecontent { animation: arrive var(--motion-ui) var(--ease-out) both; }
 .pagecontent:focus-within { animation: none; }
 @keyframes arrive { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
