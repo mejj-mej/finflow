@@ -61,9 +61,10 @@
   --canvas-mauve: #CFCAD3;
   /* Muted text placed directly on the canvas: passes 4.5:1 on its darkest patch (4.71:1). */
   --text-on-canvas-muted: #57516A;
+  /* Dot grain: the reference image's pattern scaled up 2× (owner request): 14px grid, 2.8px dots. */
   --canvas-dot: rgb(48 45 66 / 6%);
-  --canvas-grid: 12px;
-  --texture-mask: #000;
+  --canvas-dot-size: 2.8px;
+  --canvas-grid: 14px;
 
   /* Typography and scale: data remains sans-serif and tabular. */
   --font-ui: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;

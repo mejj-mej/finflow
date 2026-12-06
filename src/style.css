@@ -19,11 +19,10 @@ body::before {
     radial-gradient(ellipse 34% 30% at 62% 64%, var(--canvas-sage) 10%, transparent 78%),
     var(--surface-canvas);
 }
-/* Static, masked texture in open canvas areas; finance surfaces cover it. */
+/* Static dot grain across the whole background (matched to the reference image); cards cover it. */
 body::after {
   content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  background: radial-gradient(circle, var(--canvas-dot) .55px, transparent .8px) 6px 6px / var(--canvas-grid) var(--canvas-grid);
-  mask-image: radial-gradient(ellipse at 54% 42%, transparent 8%, var(--texture-mask) 88%);
+  background: radial-gradient(circle, var(--canvas-dot) calc(var(--canvas-dot-size) / 2), transparent calc(var(--canvas-dot-size) / 2 + .4px)) 6px 6px / var(--canvas-grid) var(--canvas-grid);
 }
 button, input, select, textarea { font: inherit; }
 button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }

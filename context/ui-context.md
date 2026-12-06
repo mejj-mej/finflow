@@ -42,7 +42,7 @@ These colours are deliberately outside the six Iris brand colours and are used *
 
 ## Signature elements
 
-Page background (`body::before`, changed 2026-12-06 by owner request): a soft **peach / sky-blue / aqua** glow recreated in CSS from the owner's reference image. Peach sits in the corners and along the bottom, sky blue across the top, aqua at the side edges, and sage-cream in the lower middle, over `--canvas-base`. A 12px micro-dot texture (6% Plum) is masked away from the center (`body::after`). Glossy primary buttons (#4B465F → Plum gradient with an inset highlight). Pill-shaped frosted secondary buttons. Opaque data cards. Glass only on the banner and the segmented control. Metric cards are tinted Coral (income), Orchid (spending), Periwinkle (cash flow) and white with a Plum dot (budget).
+Page background (`body::before`, changed 2026-12-06 by owner request): a soft **peach / sky-blue / aqua** glow recreated in CSS from the owner's reference image. Peach sits in the corners and along the bottom, sky blue across the top, aqua at the side edges, and sage-cream in the lower middle, over `--canvas-base`. A uniform dot pattern covers the whole background (`body::after`): 2.8px dots of 6% Plum on a 14px grid (`--canvas-dot`, `--canvas-dot-size`, `--canvas-grid`). This is the reference image's grain (~6.7px spacing) scaled up 2× at the owner's request, so it reads as a visible pattern. No fade mask. Glossy primary buttons (#4B465F → Plum gradient with an inset highlight). Pill-shaped frosted secondary buttons. Opaque data cards. Glass only on the banner and the segmented control. Metric cards are tinted Coral (income), Orchid (spending), Periwinkle (cash flow) and white with a Plum dot (budget).
 
 ## CSS files
 
