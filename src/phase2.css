@@ -5,6 +5,7 @@
 .authbox h1 { font-size: 38px; margin-top: 8px; }
 .authbox .entry { margin-top: 28px; }
 .authbox .textbutton { margin-block: 16px; }
+.authbox input::placeholder { color: color-mix(in srgb, var(--text-placeholder) 60%, transparent); }
 .autherror { position: fixed; bottom: 20px; left: 20px; right: 20px; background: var(--surface-danger); border: 1px solid var(--border-soft); padding: 16px; border-radius: 14px; color: var(--text-danger); font-size: var(--type-body); overflow-wrap: anywhere; }
 .password-rules { margin-top: calc(var(--space-2) * -1); padding: var(--space-3) var(--space-4); border: 1px solid var(--border-soft); border-radius: var(--radius-field); background: var(--surface-subtle); color: var(--text-muted); font-size: var(--type-label); line-height: 1.6; }
 .password-rules p { margin: 0 0 var(--space-2); }
