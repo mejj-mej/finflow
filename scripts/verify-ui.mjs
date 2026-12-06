@@ -42,7 +42,7 @@ try {
  const contrast=[];
  async function checkContrast(selector,backdrop){
   const pair=await evaluate(`(()=>{const e=document.querySelector(${JSON.stringify(selector)});if(!e)throw Error('Missing contrast sample');return {text:getComputedStyle(e).color,background:getComputedStyle(e).backgroundImage,selector:${JSON.stringify(selector)}}})()`);
-  // Conservative near-white canvas sample; includes a darker end of the ambient palette.
+  // Default backdrop: a conservative light sample for text inside cards; on-canvas text passes its own darker backdrop.
   const rgb=pair.text.match(/[\d.]+/g).slice(0,3).map(Number);
   const luminance=values=>values.map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);
   const bg=backdrop||(selector==='.primary'?pair.background.match(/rgba?\(([^)]+)/)[1].split(',').slice(0,3).map(Number):[236,233,245]);
@@ -64,7 +64,9 @@ try {
   await nav('Settings');await noOverflow('Settings',width);
   reports.push({width,pages:['Dashboard','Transactions','Expense form','Income form','Scan Receipt','Receipts','Settings'],overflow:'none'});
  }
- await nav('Dashboard');for(const selector of ['.muted','.metric span','.metric small','.activity small','.eyebrow','.primary'])await checkContrast(selector);
+ await nav('Dashboard');for(const selector of ['.metric span','.metric small','.activity small','.primary'])await checkContrast(selector);
+ // Text placed directly on the page background: measured against the darkest canvas patch (#CBCCD5).
+ for(const selector of ['header .muted','header .eyebrow'])await checkContrast(selector,[203,204,213]);
   const canvas=await evaluate(`({texture:getComputedStyle(document.body,'::after').backgroundImage,mask:getComputedStyle(document.body,'::after').maskImage,animation:getComputedStyle(document.body,'::after').animationName,metric:getComputedStyle(document.querySelector('.metric')).backgroundColor})`);assert.ok(canvas.texture.includes('radial-gradient'));assert.equal(canvas.animation,'none');
  await checkContrast('.sidebar nav button:not(.active)',[48,45,66]);
  await checkContrast('.sidebar nav button.active',[225,221,255]);

@@ -5,18 +5,24 @@ body { margin: 0; min-width: 320px; }
 body::before {
   content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
   background:
-    radial-gradient(ellipse at 53% 43%, color-mix(in srgb, var(--color-pearl) 92%, transparent) 12%, transparent 68%),
-    radial-gradient(ellipse at 102% -8%, color-mix(in srgb, var(--color-periwinkle) 44%, transparent), transparent 46%),
-    radial-gradient(ellipse at 12% 108%, color-mix(in srgb, var(--color-periwinkle) 25%, transparent), transparent 42%),
-    radial-gradient(ellipse at 108% 74%, color-mix(in srgb, var(--color-orchid) 12%, transparent), transparent 40%),
-    radial-gradient(ellipse at -18% 16%, color-mix(in srgb, var(--color-coral) 12%, transparent), transparent 40%),
+    radial-gradient(ellipse 32% 48% at 0% 0%, var(--canvas-peach) 15%, transparent 80%),
+    radial-gradient(ellipse 30% 36% at 37% 104%, var(--canvas-peach) 25%, transparent 80%),
+    radial-gradient(ellipse 26% 36% at 80% 104%, var(--canvas-peach) 25%, transparent 80%),
+    radial-gradient(ellipse 22% 30% at 58% 100%, var(--canvas-sand) 20%, transparent 80%),
+    radial-gradient(ellipse 18% 30% at 21% 70%, var(--canvas-mauve), transparent 80%),
+    radial-gradient(ellipse 48% 52% at 54% -6%, var(--canvas-sky) 15%, transparent 78%),
+    radial-gradient(ellipse 24% 34% at 82% 8%, var(--canvas-mist), transparent 80%),
+    radial-gradient(ellipse 22% 48% at 103% 60%, var(--canvas-aqua) 10%, transparent 78%),
+    radial-gradient(ellipse 22% 50% at -3% 60%, var(--canvas-mist) 10%, transparent 78%),
+    radial-gradient(ellipse 16% 24% at 3% 98%, var(--canvas-mist), transparent 80%),
+    radial-gradient(ellipse 34% 36% at 30% 42%, var(--canvas-mist), transparent 78%),
+    radial-gradient(ellipse 34% 30% at 62% 64%, var(--canvas-sage) 10%, transparent 78%),
     var(--surface-canvas);
 }
-/* Static, masked texture in open canvas areas; finance surfaces cover it. */
+/* Static dot grain across the whole background (matched to the reference image); cards cover it. */
 body::after {
   content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  background: radial-gradient(circle, var(--canvas-dot) .55px, transparent .8px) 6px 6px / var(--canvas-grid) var(--canvas-grid);
-  mask-image: radial-gradient(ellipse at 54% 42%, transparent 8%, var(--texture-mask) 88%);
+  background: radial-gradient(circle, var(--canvas-dot) calc(var(--canvas-dot-size) / 2), transparent calc(var(--canvas-dot-size) / 2 + .4px)) 6px 6px / var(--canvas-grid) var(--canvas-grid);
 }
 button, input, select, textarea { font: inherit; }
 button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
@@ -55,12 +61,8 @@ input::placeholder, textarea::placeholder { color: var(--text-placeholder); opac
   box-shadow: 1px 0 0 var(--border-on-brand); color: var(--text-on-brand);
 }
 .brand { display: flex; align-items: center; gap: 10px; padding: 0 var(--space-3) var(--space-7); font-size: 23px; font-weight: 650; letter-spacing: -.9px; line-height: 1.25; }
-.brand em { font-size: var(--type-caption); font-style: normal; font-weight: 600; letter-spacing: .4px; color: var(--interactive); vertical-align: middle; background: var(--surface-selection); padding: 3px 5px; border-radius: 5px; }
 .brand small { display: block; margin-top: 7px; color: var(--text-muted); font-size: var(--type-caption); font-weight: 500; letter-spacing: .9px; }
-.mark { display: grid; place-items: center; width: 34px; height: 34px; flex: 0 0 auto; color: var(--interactive); border: 1px solid var(--border-highlight); border-radius: 11px; background: linear-gradient(140deg, var(--color-white), var(--surface-selection)); box-shadow: var(--shadow-control); font-size: 30px; }
 .sidebar .brand small { color: var(--text-on-brand-muted); }
-.sidebar .brand em { color: var(--color-periwinkle); background: var(--nav-hover-bg); }
-.sidebar .mark { color: var(--color-periwinkle); background: var(--nav-hover-bg); border-color: var(--border-on-brand); box-shadow: none; }
 .sidebar nav .nav-label-compact { display: none; }
 .sidebar :focus-visible { outline-color: var(--focus-on-brand); }
 .sidebar nav { display: grid; gap: 10px; }
@@ -130,6 +132,8 @@ td button { font-size: var(--type-label); padding: .5rem .9rem; }
 .notice { border: 1px solid var(--border-soft); border-radius: 13px; padding: 14px 18px; margin: 16px 0; background: var(--surface-subtle); color: var(--text-primary); font-size: var(--type-label); line-height: 1.7; overflow-wrap: anywhere; }
 .panel p { max-width: 68ch; color: var(--text-muted); font-size: var(--type-body); line-height: 1.8; }
 footer { color: var(--text-muted); font-size: var(--type-caption); text-align: center; margin-top: 32px; line-height: 1.8; }
+/* Text sitting directly on the page background (not in a card) uses the darker on-canvas muted shade. */
+header .eyebrow, header .muted, main > .muted, footer { color: var(--text-on-canvas-muted); }
 .pagecontent { animation: arrive var(--motion-ui) var(--ease-out) both; }
 .pagecontent:focus-within { animation: none; }
 @keyframes arrive { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
@@ -142,7 +146,7 @@ footer { color: var(--text-muted); font-size: var(--type-caption); text-align: c
   :root { --sidebar-width: 80px; }
   .sidebar { padding: 28px 12px; }
   .sidebar .brand { padding: 0 10px 32px; }
-  .sidebar .brand div, .sidebar nav span, .sidefoot { display: none; }
+  .sidebar .brand, .sidebar nav span, .sidefoot { display: none; }
   .sidebar nav button { justify-content: center; padding: 13px 0; }
   .sidebar nav button.active::after { display: none; }
   header { align-items: flex-start; flex-wrap: wrap; }

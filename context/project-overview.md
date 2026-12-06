@@ -4,6 +4,8 @@ _Last verified: 2026-11-21 (handoff audit). Source: [audit-2026-11-21.md](audit-
 
 ## What FinFlow is
 
+**Display name: mejFlow** (owner decision 2026-12-06). The app shows "mejFlow" with **no logo mark** for now: sign-in card, sidebar, footer, browser tab and the CSV export file name (`mejflow-transactions.csv`). "FinFlow" remains the project or codename in the repo (`mejj-mej/finflow`), the docs, and internal identifiers such as the `finflow-receipts` bucket, `finflow_warranty_timestamps` and the `__finflowTest` test hook. Don't rename those: the bucket holds existing files.
+
 A personal-finance web app and **portfolio project**. It demonstrates frontend work, Supabase backend integration, database design, authentication, UI/UX, responsive design, security-conscious engineering and AI-assisted development. It should be treated as an evolving portfolio app, not an enterprise banking product, but data ownership and security still matter.
 
 Currency is PHP (Philippine pesos, `en-PH` formatting). Development moved from OpenAI Codex to Claude Code in November 2026.

@@ -1,6 +1,6 @@
 # FinFlow — Claude Code entry point
 
-FinFlow is a portfolio personal-finance app: transactions in PHP, a monthly dashboard, private receipt uploads and a warranty tracker. Stack: React 19 + Vite 7 in plain JavaScript, plain CSS tokens, and Supabase (Auth, Postgres + RLS, private Storage).
+FinFlow (shown to users as **mejFlow**, no logo for now) is a portfolio personal-finance app: transactions in PHP, a monthly dashboard, private receipt uploads and a warranty tracker. Stack: React 19 + Vite 7 in plain JavaScript, plain CSS tokens, and Supabase (Auth, Postgres + RLS, private Storage).
 Repo: `github.com/mejj-mej/finflow`, branch `main`. Owner: mejj-mej.
 
 ## Before any implementation: read all context files

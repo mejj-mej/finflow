@@ -15,6 +15,22 @@ The approved visual identity. Don't replace it with a generic dashboard template
 
 In components, use the **semantic tokens** (`--text-*`, `--surface-*`, `--border-*`, `--chart-*`, `--nav-*`, `--button-*`, `--metric-*`) rather than the raw palette.
 
+### Page background tokens (owner-approved 2026-12-06; background only)
+
+| Token | Hex | Role |
+|---|---|---|
+| `--canvas-base` | #D2DDDB | Base under the glow; also `--surface-canvas` and the `theme-color` meta |
+| `--canvas-peach` | #EEC5A4 | Top-left corner and bottom glows |
+| `--canvas-sand` | #E3D7BC | Warm band at the bottom middle |
+| `--canvas-sky` | #B1D9EE | Top-centre glow |
+| `--canvas-mist` | #BDCFE4 | Blue-grey glows (left, upper-left, top-right) |
+| `--canvas-aqua` | #ACE0E7 | Right-edge glow |
+| `--canvas-sage` | #DFE8D6 | Lower-middle highlight |
+| `--canvas-mauve` | #CFCAD3 | Small lower-left accent |
+| `--text-on-canvas-muted` | #57516A | Muted text placed directly on the background (header eyebrow and subtitle, "Syncing…", footer). 4.71:1 on the darkest patch. |
+
+These colours are deliberately outside the six Iris brand colours and are used **only** for the page background. Brand, sidebar, buttons, cards, text and charts stay Iris. Text inside cards keeps `--text-muted`. Any new text placed directly on the background must use `--text-on-canvas-muted` (or darker), because `--text-muted` drops to about 3.5:1 there.
+
 ## Scales
 
 - Type: `--type-caption` .6875rem · `--type-label` .75rem · `--type-body` .8125rem · `--type-input` .875rem · `--type-section` 1.125rem · `--type-page` and `--type-money` (clamp). Money uses tabular numerals.
@@ -26,7 +42,9 @@ In components, use the **semantic tokens** (`--text-*`, `--surface-*`, `--border
 
 ## Signature elements
 
-Radial lavender, periwinkle, orchid and coral glow (`body::before`). A 12px micro-dot texture masked away from the center (`body::after`). Glossy primary buttons (#4B465F → Plum gradient with an inset highlight). Pill-shaped frosted secondary buttons. Opaque data cards. Glass only on the banner and the segmented control. Metric cards are tinted Coral (income), Orchid (spending), Periwinkle (cash flow) and white with a Plum dot (budget).
+**Brand (2026-12-06):** wordmark "mejFlow" only (the `.brand` block with a small tagline). The ◈ logo mark and the "AI" badge were removed, along with their CSS (`.mark`, `.brand em`). Under 1024px the sidebar brand is hidden entirely (icon-only nav). Don't add a logo until the owner provides one.
+
+Page background (`body::before`, changed 2026-12-06 by owner request): a soft **peach / sky-blue / aqua** glow recreated in CSS from the owner's reference image. Peach sits in the corners and along the bottom, sky blue across the top, aqua at the side edges, and sage-cream in the lower middle, over `--canvas-base`. A uniform dot pattern covers the whole background (`body::after`): 2.8px dots of 6% Plum on a 14px grid (`--canvas-dot`, `--canvas-dot-size`, `--canvas-grid`). This is the reference image's grain (~6.7px spacing) scaled up 2× at the owner's request, so it reads as a visible pattern. No fade mask. Glossy primary buttons (#4B465F → Plum gradient with an inset highlight). Pill-shaped frosted secondary buttons. Opaque data cards. Glass only on the banner and the segmented control. Metric cards are tinted Coral (income), Orchid (spending), Periwinkle (cash flow) and white with a Plum dot (budget).
 
 ## CSS files
 
