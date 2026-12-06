@@ -40,4 +40,16 @@ Add tests alongside new logic: pure functions → `tests/`; data services → in
 
 ## Git conventions
 
-Conventional commits (`feat:`, `fix:`, `docs:`, `refactor:`, `test:`, `chore:`). Branch off `main` for features. Review staged file names and scan for secrets before every commit. Committing and pushing always need approval.
+Conventional commits (`feat:`, `fix:`, `docs:`, `refactor:`, `test:`, `chore:`, `style:`). Branch off `main` for features. Review staged file names and scan for secrets before every commit. Committing and pushing always need approval.
+
+**Message style (owner preference, 2026-12-06):**
+- **Commits:** simple but specific. The subject names the exact change, plus at most a few short bullets. No `Co-Authored-By` or other AI attribution lines. Example:
+  ```
+  style(auth): add "Enter your email address" placeholder to email field
+
+  - Lighten placeholder to 60% on the auth card only
+  - Update progress tracker
+  ```
+- **PR descriptions:** a few short bullets of what changed, nothing else. No "Generated with Claude Code" line, and no Testing/Notes sections unless asked.
+
+**Flow:** feature branch → push → **owner opens the PR on GitHub** (the `gh` CLI isn't installed, so Claude gives the link and the description to paste) → owner merges → Claude pulls `main` and deletes the branch. Small changes the owner asks to ship directly can still be fast-forwarded into `main`. Never force-push `main`; rewording a pushed commit on an unmerged branch uses `--force-with-lease` and needs owner approval.

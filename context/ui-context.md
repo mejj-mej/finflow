@@ -49,6 +49,8 @@ Radial lavender, periwinkle, orchid and coral glow (`body::before`). A 12px micr
 
 - **Sign-up confirmation** (`.auth-confirm`, `.auth-confirm-actions`, phase2.css): replaces the form after a sign-up that needs email confirmation. It reuses the auth card. The heading gets focus (no visible outline on the heading). A primary "Back to sign in" and a secondary "Resend email" (disabled with a countdown during the 60 s cooldown) sit side by side and grow to fill the row. A text button "Use a different email" sits below. Copy stays neutral about whether the address exists.
 
+- **Auth placeholders** (`.authbox input::placeholder`, phase2.css): the email field shows "Enter your email address" in `--text-placeholder` at 60% (lighter than elsewhere, by owner request). Acceptable because the visible "Email" label stays. Other placeholders in the app use the full `--text-placeholder`.
+
 ## Accessibility baseline (keep it)
 
 Skip link, `aria-current` nav, labelled fields, `role="status"/"alert"` messages, 44px minimum touch targets, visible 3px focus rings, sr-only labels, and 16px inputs on mobile to prevent zoom.
