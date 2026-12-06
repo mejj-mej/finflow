@@ -47,6 +47,8 @@ Radial lavender, periwinkle, orchid and coral glow (`body::before`). A 12px micr
 
 - **Password rules hint** (`.password-rules`, phase2.css, sign-up only): subtle surface, field radius, label-size text. Each rule shows ○ → ✓ in `--text-positive` when met, with an sr-only "(met)/(not yet met)" label. The input points to it via `aria-describedby`.
 
+- **Sign-up confirmation** (`.auth-confirm`, `.auth-confirm-actions`, phase2.css): replaces the form after a sign-up that needs email confirmation. It reuses the auth card. The heading gets focus (no visible outline on the heading). A primary "Back to sign in" and a secondary "Resend email" (disabled with a countdown during the 60 s cooldown) sit side by side and grow to fill the row. A text button "Use a different email" sits below. Copy stays neutral about whether the address exists.
+
 ## Accessibility baseline (keep it)
 
 Skip link, `aria-current` nav, labelled fields, `role="status"/"alert"` messages, 44px minimum touch targets, visible 3px focus rings, sr-only labels, and 16px inputs on mobile to prevent zoom.

@@ -34,6 +34,7 @@ index.html → src/main.jsx
 | `src/Warranties.jsx`, `src/WarrantyForm.jsx` | Warranty page, editor, reusable fields |
 | `src/TransactionForm.jsx`, `src/Icon.jsx` | Shared form; inline SVG icons |
 | `src/password.js` | Sign-up password rule mirroring the Supabase Auth policy (min 10, lower/upper/digit). Keep in sync with the dashboard. |
+| `src/auth-flow.js` | Pure auth helpers: sign-up outcome (session vs check-email), rate-limit detection, plain-language error mapping, resend cooldown (60 s) |
 | `scripts/public-env.mjs` | Runs before Vite: allows only the 2 VITE_ variables, rejects secret or JWT shapes |
 | `scripts/verify-*.mjs`, `scripts/fixtures/supabase-ui.js` | Isolated database (PGlite) and Edge-browser verifiers with a fake Supabase |
 

@@ -11,6 +11,7 @@ import {warrantyPayload,receiptDeleteWarning} from './warranties.js';
 import useWarranties,{warrantyData} from './useWarranties.js';
 import {createAccountScope} from './account-scope.js';
 import {PASSWORD_MIN_LENGTH,passwordRules,passwordRequirementText,assertSignUpPassword} from './password.js';
+import {RESEND_COOLDOWN_SECONDS,signUpOutcome,isRateLimited,authErrorMessage,secondsUntil} from './auth-flow.js';
 import './tokens.css';
 import './style.css';
 import './phase2.css';
@@ -20,12 +21,33 @@ const money=n=>new Intl.NumberFormat('en-PH',{style:'currency',currency:'PHP'}).
 const fileTypes=['image/jpeg','image/png','image/webp','application/pdf'];
 
 function AuthScreen({onError}) {
- const [email,setEmail]=useState(''),[password,setPassword]=useState(''),[mode,setMode]=useState('signin'),[working,setWorking]=useState(false),[info,setInfo]=useState('');
- async function submit(e){ e.preventDefault();if(working)return;setWorking(true);setInfo('');try{ if(mode==='signup'){try{assertSignUpPassword(password)}catch(problem){onError(problem.message);return;}} const {error,data}=mode==='signup'
-  ? await supabase.auth.signUp({email:email.trim(),password})
-  : await supabase.auth.signInWithPassword({email:email.trim(),password});
-  setWorking(false);if(error){onError(error.code==='weak_password'?passwordRequirementText:error.message);return;}if(mode==='signup'&&!data.session)setInfo('Check your email for a verification link, then sign in.');}catch(error){onError('Authentication failed: '+error.message)}finally{setWorking(false)} }
- return <div className="authwrap"><div className="authbox"><div className="brand"><span className="mark">◈</span><div>FinFlow <em>AI</em><small>PRIVATE CLOUD FINANCE</small></div></div><h1>{mode==='signin'?'Welcome back':'Create your account'}</h1><p className="muted">Your receipts and transactions are scoped to your signed-in account.</p><form className="entry" onSubmit={submit}><label>Email<input type="email" required autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)}/></label><label>Password<input type="password" required minLength={mode==='signup'?PASSWORD_MIN_LENGTH:6} autoComplete={mode==='signin'?'current-password':'new-password'} aria-describedby={mode==='signup'?'password-rules':undefined} value={password} onChange={e=>setPassword(e.target.value)}/></label>{mode==='signup'&&<div className="password-rules" id="password-rules"><p>{passwordRequirementText}</p><ul>{passwordRules.map(rule=>{const met=rule.test(password);return <li key={rule.id} className={met?'met':''}><span aria-hidden="true">{met?'✓':'○'}</span>{rule.label}<span className="sr-only">{met?' (met)':' (not yet met)'}</span></li>})}</ul></div>}<button className="primary" disabled={working}>{working?'Working…':mode==='signin'?'Sign in':'Sign up'}</button></form>{info&&<p role="status" className="notice">{info}</p>}<button className="textbutton" onClick={()=>{setMode(mode==='signin'?'signup':'signin');onError('')}}>{mode==='signin'?'Need an account? Sign up':'Already registered? Sign in'}</button><p className="muted">Do not enter bank passwords, card numbers or sensitive IDs.</p></div></div>
+ const [email,setEmail]=useState(''),[password,setPassword]=useState(''),[mode,setMode]=useState('signin'),[working,setWorking]=useState(false);
+ const [sentTo,setSentTo]=useState(''),[resendAt,setResendAt]=useState(0),[now,setNow]=useState(()=>Date.now()),[resendInfo,setResendInfo]=useState('');
+ // A ref lock blocks a second submit in the same tick, before React re-renders the disabled button.
+ const lock=useRef(false),confirmTitle=useRef(null);
+ const wait=secondsUntil(resendAt,now);
+ useEffect(()=>{if(!sentTo)return;confirmTitle.current?.focus();const timer=setInterval(()=>setNow(Date.now()),1000);return()=>clearInterval(timer)},[sentTo]);
+ function startCooldown(){const at=Date.now();setResendAt(at+RESEND_COOLDOWN_SECONDS*1000);setNow(at);}
+ async function submit(e){ e.preventDefault();if(lock.current)return;
+  if(mode==='signup'){try{assertSignUpPassword(password)}catch(problem){onError(problem.message);return;}}
+  lock.current=true;setWorking(true);onError('');
+  try{ const address=email.trim();
+   const {error,data}=mode==='signup'
+    ? await supabase.auth.signUp({email:address,password})
+    : await supabase.auth.signInWithPassword({email:address,password});
+   if(error){onError(authErrorMessage(error));return;}
+   if(mode==='signup'&&signUpOutcome(data)==='check-email'){setPassword('');setResendInfo('');setSentTo(address);startCooldown();}
+  }catch(error){onError('Authentication failed: '+error.message)}finally{lock.current=false;setWorking(false)} }
+ async function resend(){ if(lock.current||secondsUntil(resendAt,Date.now()))return;
+  lock.current=true;setWorking(true);setResendInfo('');onError('');
+  try{ const {error}=await supabase.auth.resend({type:'signup',email:sentTo});
+   if(error){onError(authErrorMessage(error));if(isRateLimited(error))startCooldown();return;}
+   startCooldown();setResendInfo('If this address can receive it, another confirmation link is on its way.');
+  }catch(error){onError('Could not resend the email: '+error.message)}finally{lock.current=false;setWorking(false)} }
+ function leaveConfirmation(nextMode){setSentTo('');setResendInfo('');setResendAt(0);setMode(nextMode);onError('');}
+ const brand=<div className="brand"><span className="mark">◈</span><div>FinFlow <em>AI</em><small>PRIVATE CLOUD FINANCE</small></div></div>;
+ if(sentTo)return <div className="authwrap"><div className="authbox auth-confirm">{brand}<h1 ref={confirmTitle} tabIndex={-1}>Check your email</h1><p className="muted">If <b>{sentTo}</b> can be registered, we’ve sent it a confirmation link. Open the link to activate your account, then sign in.</p><p className="muted">It can take a few minutes. If you don’t see it, check your spam folder.</p>{resendInfo&&<p role="status" className="notice">{resendInfo}</p>}<div className="auth-confirm-actions"><button className="primary" disabled={working} onClick={()=>leaveConfirmation('signin')}>Back to sign in</button><button disabled={working||wait>0} onClick={resend}>{working?'Sending…':wait>0?`Resend email in ${wait}s`:'Resend email'}</button></div><button className="textbutton" disabled={working} onClick={()=>leaveConfirmation('signup')}>Use a different email</button></div></div>;
+ return <div className="authwrap"><div className="authbox">{brand}<h1>{mode==='signin'?'Welcome back':'Create your account'}</h1><p className="muted">Your receipts and transactions are scoped to your signed-in account.</p><form className="entry" onSubmit={submit}><label>Email<input type="email" required autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)}/></label><label>Password<input type="password" required minLength={mode==='signup'?PASSWORD_MIN_LENGTH:6} autoComplete={mode==='signin'?'current-password':'new-password'} aria-describedby={mode==='signup'?'password-rules':undefined} value={password} onChange={e=>setPassword(e.target.value)}/></label>{mode==='signup'&&<div className="password-rules" id="password-rules"><p>{passwordRequirementText}</p><ul>{passwordRules.map(rule=>{const met=rule.test(password);return <li key={rule.id} className={met?'met':''}><span aria-hidden="true">{met?'✓':'○'}</span>{rule.label}<span className="sr-only">{met?' (met)':' (not yet met)'}</span></li>})}</ul></div>}<button className="primary" disabled={working}>{working?'Working…':mode==='signin'?'Sign in':'Sign up'}</button></form><button className="textbutton" disabled={working} onClick={()=>{setMode(mode==='signin'?'signup':'signin');onError('')}}>{mode==='signin'?'Need an account? Sign up':'Already registered? Sign in'}</button><p className="muted">Do not enter bank passwords, card numbers or sensitive IDs.</p></div></div>
 }
 
 function AccountApp({session,scope}){

@@ -11,6 +11,12 @@
 .password-rules ul { display: grid; gap: var(--space-1); margin: 0; padding: 0; list-style: none; }
 .password-rules li { display: flex; gap: var(--space-2); align-items: baseline; }
 .password-rules li.met { color: var(--text-positive); }
+.auth-confirm h1:focus { outline: none; }
+.auth-confirm b { color: var(--text-primary); overflow-wrap: anywhere; }
+.auth-confirm .muted + .muted { margin-top: var(--space-3); }
+.auth-confirm-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-5); }
+.auth-confirm-actions button { flex: 1 1 auto; }
+.auth-confirm .textbutton { margin-top: var(--space-3); }
 .manualpanel { max-width: 760px; }
 .entry, .formfields { display: grid; gap: 20px; }
 .formfields { border: 0; padding: 0; margin: 0; min-width: 0; }

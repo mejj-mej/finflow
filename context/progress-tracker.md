@@ -2,16 +2,16 @@
 
 Update this file after every meaningful change. Date every entry. Say how it was verified, or mark it **unverified**.
 
-_Last updated: 2026-11-21. Context system created after the Codex → Claude Code handoff audit._
+_Last updated: 2026-12-06. Context system created after the Codex → Claude Code handoff audit (2026-11-21)._
 
 ## Snapshot
 
-| Item | State (2026-11-21) |
+| Item | State (2026-12-06) |
 |---|---|
-| Local branch | `main` @ `a15f39a`, in sync with `origin/main` (pushed 2026-11-21). Feature branch `chore/handoff-db-auth-policy` merged (fast-forward) and deleted. |
+| Local branch | `main`. Sign-up confirmation fix committed 2026-12-06 on `fix/signup-confirmation-screen`, fast-forwarded into `main` and pushed (see `git log`); branch deleted. |
 | Remote | `origin` = github.com/mejj-mej/finflow |
-| Supabase | Project `syvvocztwlvdiyzgwtxq` **ACTIVE_HEALTHY** (restored by owner 2026-11-21); database reachable |
-| Tests | `npm test` 32/32 · `npm run test:db` 12/12 · `test:ui` pass · `test:warranty-ui` 13/13 · build passes · `npm audit` 0 vulnerabilities (as of 2026-11-21) |
+| Supabase | Project `syvvocztwlvdiyzgwtxq` **ACTIVE_HEALTHY** (checked 2026-12-06). Free plan: it may pause again after inactivity. |
+| Tests | `npm test` 36/36 · `npm run test:db` 12/12 · `test:ui` pass · `test:warranty-ui` 13/13 · build passes (2026-12-06) · `npm audit` 0 vulnerabilities (2026-11-21) |
 | Not run | Live authenticated tests (sign-up, two-account CRUD and Storage) |
 
 ## Blockers
@@ -28,6 +28,14 @@ _Last updated: 2026-11-21. Context system created after the Codex → Claude Cod
   - [x] `tests/password.test.js` (6 tests)
   - [x] `SECURITY.md`: password policy + leaked-password protection as an **accepted limitation**
   - [ ] **Not verified live:** a real sign-up against Supabase wasn't performed (it would create an account). Recommended: try one test sign-up with a weak and then a valid password.
+- [x] **Sign-up confirmation screen + no repeat submits** (owner-approved 2026-12-06; done, committed, merged into `main` and pushed 2026-12-06)
+  - Was: after sign-up the form stayed on screen and the button re-enabled, so each click re-sent `signUp` (and the confirmation email).
+  - [x] `src/auth-flow.js` (pure): `signUpOutcome`, `isRateLimited` (HTTP 429 or `over_email_send_rate_limit` / `over_request_rate_limit`), `authErrorMessage`, `secondsUntil`, `RESEND_COOLDOWN_SECONDS = 60`.
+  - [x] `AuthScreen` in `src/main.jsx`: a ref lock blocks double submits in the same tick. On success without a session, a "Check your email" screen replaces the form: neutral wording (Supabase may hide whether an address exists), the address, focus on the heading, password cleared from state. Actions: **Back to sign in** (email kept), **Resend email** (`supabase.auth.resend({type:'signup'})`, 60 s cooldown with countdown, restarted on success or rate limit), **Use a different email**. If Supabase returns a session (confirmation off), the user is signed in as before. Sign-in and sign-up errors are now cleared on each new attempt and mapped to plain language.
+  - [x] `.auth-confirm*` styles in `src/phase2.css` (tokens only).
+  - [x] `tests/auth-flow.test.js` (4 tests). Fixture `scripts/fixtures/supabase-ui.js`: `signUp` logs calls with a 50 ms delay, plus a fake `resend`. `scripts/verify-ui.mjs`: triple-click Sign up → exactly 1 request, confirmation shown, no form or password field, heading focused, Resend disabled, no overflow at 320/375/1440, "Back to sign in" keeps the email.
+  - [x] Extra one-off browser check (scratchpad, fixture only): countdown ticks; clicks during cooldown send nothing; Resend unlocks at 60 s; a double-click sends once and restarts the cooldown; "Use a different email" returns to sign-up with the password cleared.
+  - [ ] **Not verified live:** real Supabase sign-up, resend and rate-limit responses (would send real emails).
 
 ## Planned (owner requests)
 
@@ -37,11 +45,6 @@ _Last updated: 2026-11-21. Context system created after the Codex → Claude Cod
   - Keep it optional (a "Not specified" choice) and keep existing free-text values when editing old records, the same way legacy categories are kept.
   - Probably no migration needed (column stays `text`). A database CHECK constraint would be a separate decision, since it would reject existing free-text values.
   - Put the option list in a pure module with unit tests, like the category lists in `src/transactions.js`.
-- [ ] **Sign-up doesn't move on after success; the button can be clicked again and again** (bug reported by owner 2026-11-21, not started; needs approval)
-  - Cause (from code, `AuthScreen` in `src/main.jsx`): after `supabase.auth.signUp` returns with no session (email confirmation on), the form stays filled in on the same screen. The only feedback is a small `setInfo('Check your email…')` notice under the form. `working` resets to false, so **Sign up** is enabled again, and each click sends another sign-up request (resent confirmation emails; Supabase may rate-limit with 429).
-  - Wanted: after a successful sign-up, replace the form with a clear "Check your email" confirmation screen showing the address it was sent to, plus actions: "Back to sign in" and optionally a "Resend email" with a cooldown. Disable or remove the Sign up button so it can't be submitted twice. Clear the password from state.
-  - Edge cases: if confirmation is disabled, Supabase returns a session and the user is signed in directly (keep that). For an existing email, Supabase may return success without sending (anti-enumeration), so the screen should use neutral wording ("If this address can be registered, we've sent a link"). Show rate-limit errors in plain language.
-  - Tests: browser fixture scenario (sign-up success → confirmation screen, no resubmission) in `scripts/verify-ui.mjs`. Optionally pull a small pure helper for the result state into its own unit-tested module.
 
 ## Completed
 
@@ -129,3 +132,5 @@ _Last updated: 2026-11-21. Context system created after the Codex → Claude Cod
 - 2026-11-21: Pre-commit review: migrations byte-identical to live (all 3 md5s), diff clean, no secrets, tests 32/32 + 12/12 + replay 19/19, build passes, audit 0. Fixed stale doc statements in project-overview.md and architecture.md. Ready to commit pending owner approval.
 - 2026-11-21: Committed (owner-approved) on new branch `chore/handoff-db-auth-policy`: `fa513f6` (docs), `9fd2f57` (migrations), `5d6ec50` (auth password policy). The earlier "Not committed" notes in this log describe the state before these commits. **Not merged into `main`, not pushed.** Owner confirmed the Git author email is verified on GitHub. Leaked-password protection stays **Accepted** (not resolved); the live Supabase sign-up test is still pending.
 - 2026-11-21: Tracker commit `a15f39a` added. Branch fast-forward merged into `main` (no merge commit) and pushed (`69cb013..a15f39a`, no force). `origin/main` verified at `a15f39a`. Local branch `chore/handoff-db-auth-policy` deleted (it was never pushed). Earlier "not merged / not pushed" notes describe the state before this.
+- 2026-11-21: Tracker commit `06b8c6b` (records the merge and push) committed via a short-lived branch, fast-forwarded into `main` and pushed (`a15f39a..06b8c6b`).
+- 2026-12-06: New session. `main` = `origin/main` @ `06b8c6b`, clean; Supabase still ACTIVE_HEALTHY. Owner approved the sign-up confirmation screen. Implemented on `fix/signup-confirmation-screen`. Checks: `npm test` 36/36, `test:db` 12/12, build passes, `test:ui` pass (new sign-up scenario: 1 request for 3 clicks), `test:warranty-ui` 13/13, one-off resend/countdown browser check passes. Live sign-up/resend not exercised. Owner approved commit + fast-forward merge into `main` + push the same day.

@@ -34,7 +34,8 @@ export const supabase={
   getSession:async()=>({data:{session:currentUser?{user:currentUser}:null},error:null}),
   onAuthStateChange(fn){listeners.add(fn);return {data:{subscription:{unsubscribe(){listeners.delete(fn)}}}};},
   signInWithPassword:async()=>{control.switchUser(user.id);return {data:{session:{user}},error:null};},
-  signUp:async()=>({data:{session:null},error:null}),
+  signUp:async()=>{control.calls.push({table:'auth',operation:'signUp'});await new Promise(resolve=>setTimeout(resolve,50));return {data:{session:null},error:null};},
+  resend:async()=>{control.calls.push({table:'auth',operation:'resend'});return {data:{},error:null};},
   signOut:async()=>{control.switchUser(null);return {error:null};}
  },
  from(table){

@@ -30,7 +30,7 @@ Each schema change gets a file in `supabase/migrations/` (timestamped). It must 
 
 | Command | What it covers |
 |---|---|
-| `npm test` | node:test unit tests in `tests/` (32 passing on 2026-11-21) |
+| `npm test` | node:test unit tests in `tests/` (36 passing on 2026-12-06) |
 | `npm run test:db` | Isolated PGlite SQL and RLS checks (12 passing). Needs `.ui-verification/warranty-db` installed. |
 | `npm run test:ui`, `npm run test:warranty-ui` | Edge headless with a fake Supabase. Needs `npm run dev -- --port 5178`. Writes to `../.ui-verification`. |
 | `npm run build` | Production bundle (passing) |

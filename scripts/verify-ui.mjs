@@ -104,8 +104,18 @@ try {
  await evaluate(`sessionStorage.setItem('ui-signed-out','true')`);await send('Page.reload');await until(`document.querySelector('.authbox input[type=email]')`);
  for(const width of [320,375,430,768,1024,1440]){await viewport(width);await noOverflow('Sign-in',width)}
  await screenshot('sign-in-1440');await click('Need an account? Sign up');assert.equal(await evaluate(`document.querySelector('h1').textContent`),'Create your account');
+ // Sign-up success: repeated clicks send one request, then a confirmation screen replaces the form.
+ await field('Email','new-user@example.test');await field('Password','Synthetic7Value');
+ await evaluate(`(()=>{const b=[...document.querySelectorAll('.authbox button')].find(b=>b.textContent.trim()==='Sign up');b.click();b.click();b.click()})()`);
+ await until(`document.querySelector('h1')?.textContent==='Check your email'`);
+ const signup=await evaluate(`({calls:__finflowTest.calls.filter(c=>c.operation==='signUp').length,form:!!document.querySelector('.authbox form'),password:!!document.querySelector('input[type=password]'),address:document.querySelector('.auth-confirm b')?.textContent,focused:document.activeElement?.tagName,resend:[...document.querySelectorAll('.auth-confirm button')].find(b=>b.textContent.startsWith('Resend'))?.disabled})`);
+ assert.deepEqual(signup,{calls:1,form:false,password:false,address:'new-user@example.test',focused:'H1',resend:true});
+ for(const width of [320,375,1440]){await viewport(width);await noOverflow('Sign-up confirmation',width)}
+ await viewport(375);await screenshot('signup-confirm-375');await viewport(1440);
+ await click('Back to sign in');assert.equal(await evaluate(`document.querySelector('h1').textContent`),'Welcome back');
+ assert.equal(await evaluate(`document.querySelector('input[type=email]').value`),'new-user@example.test');
  assert.deepEqual(errors,[]);
- const report={browser:'Microsoft Edge headless',data:'In-memory browser fixture; no Supabase requests or writes',reports,keyboardFocus:focus,reducedMotion:reduced,inputBackground:opacity,formSubmission:'income and expense rendered in history using isolated fixture',authSurface:'sign-in/sign-up toggle and six viewport widths',foundationPalette:palette,summaryCards:cards,buttonStates,budgetEmptyState: 'Not set',canvasTexture:canvas,sampledTextContrast:contrast,runtimeErrors:errors};
+ const report={browser:'Microsoft Edge headless',data:'In-memory browser fixture; no Supabase requests or writes',reports,keyboardFocus:focus,reducedMotion:reduced,inputBackground:opacity,formSubmission:'income and expense rendered in history using isolated fixture',authSurface:'sign-in/sign-up toggle and six viewport widths; sign-up sends one request on repeated clicks and shows the check-email confirmation',signUpConfirmation:signup,foundationPalette:palette,summaryCards:cards,buttonStates,budgetEmptyState: 'Not set',canvasTexture:canvas,sampledTextContrast:contrast,runtimeErrors:errors};
  await writeFile(output+'/report.json',JSON.stringify(report,null,2));console.log(JSON.stringify(resultsOnly?{viewports:reports.length,pagesPerViewport:reports[0].pages.length,overflow:'none',keyboardFocus:focus,reducedMotion:reduced,forms:report.formSubmission,buttonStates,budgetEmptyState:report.budgetEmptyState,contrastSamples:contrast,runtimeErrors:errors}:report,null,2));
  closing=true;await send('Browser.close').catch(()=>{});
 } finally {closing=true;if(ws?.readyState===1)ws.send(JSON.stringify({id:999999,method:'Browser.close'}));await pause(100);ws?.close();proc.kill();}
