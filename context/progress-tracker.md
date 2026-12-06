@@ -8,7 +8,8 @@ _Last updated: 2026-12-06. Context system created after the Codex → Claude Cod
 
 | Item | State (2026-12-06) |
 |---|---|
-| Local branch | `main`. Sign-up confirmation fix committed 2026-12-06 on `fix/signup-confirmation-screen`, fast-forwarded into `main` and pushed (see `git log`); branch deleted. |
+| Local branch | `origin/main` @ `ca16769` (merge of PR #1). Docs follow-up commits are on `style/auth-email-placeholder`, waiting for **PR #2**. |
+| Pull requests | Opened and merged by the owner on GitHub (`gh` CLI isn't installed). **PR #1** (email placeholder, `9a3d5c5`) merged 2026-12-06 as `ca16769`. **PR #2** = docs follow-up on the same branch: https://github.com/mejj-mej/finflow/compare/main...style/auth-email-placeholder |
 | Remote | `origin` = github.com/mejj-mej/finflow |
 | Supabase | Project `syvvocztwlvdiyzgwtxq` **ACTIVE_HEALTHY** (checked 2026-12-06). Free plan: it may pause again after inactivity. |
 | Tests | `npm test` 36/36 · `npm run test:db` 12/12 · `test:ui` pass · `test:warranty-ui` 13/13 · build passes (2026-12-06) · `npm audit` 0 vulnerabilities (2026-11-21) |
@@ -101,7 +102,7 @@ _Last updated: 2026-12-06. Context system created after the Codex → Claude Cod
 ## Roadmap (next steps, in order; each needs approval)
 
 **Stage 1: Stabilize and make it reproducible**
-1. Owner restores Supabase → approved `git pull` → re-run checks.
+1. ~~Owner restores Supabase → approved `git pull` → re-run checks~~: done 2026-11-21.
 2. ~~Read-only verification of the "Needs verification" list~~: done 2026-11-21.
 3. ~~Baseline migration of the existing schema~~: done 2026-11-21 (Step 1).
 4. ~~Step 2: grant-reduction migration~~: done 2026-11-21. ~~Step 3~~: resolved as Option B + C on 2026-11-21 (stronger password rules + documented accepted limitation; stays on Free).
@@ -135,3 +136,5 @@ _Last updated: 2026-12-06. Context system created after the Codex → Claude Cod
 - 2026-11-21: Tracker commit `06b8c6b` (records the merge and push) committed via a short-lived branch, fast-forwarded into `main` and pushed (`a15f39a..06b8c6b`).
 - 2026-12-06: New session. `main` = `origin/main` @ `06b8c6b`, clean; Supabase still ACTIVE_HEALTHY. Owner approved the sign-up confirmation screen. Implemented on `fix/signup-confirmation-screen`. Checks: `npm test` 36/36, `test:db` 12/12, build passes, `test:ui` pass (new sign-up scenario: 1 request for 3 clicks), `test:warranty-ui` 13/13, one-off resend/countdown browser check passes. Live sign-up/resend not exercised. Owner approved commit + fast-forward merge into `main` + push the same day (`4a4674b`).
 - 2026-12-06: Owner request: added a placeholder to the auth email field (`src/main.jsx`; shared by sign-in and sign-up). Revised the same day: text "Enter your email address", and a lighter colour scoped to the auth card (`.authbox input::placeholder` = `--text-placeholder` at 60%, in `src/phase2.css`). Other placeholders are unchanged. `npm test` 36/36, build passes; not visually checked in a browser. Committed on branch `style/auth-email-placeholder`, pushed for a pull request into `main` (owner opens the PR on GitHub; `gh` CLI isn't installed).
+- 2026-12-06: Owner set the message style: PR descriptions list only what changed, briefly, with no "Generated with Claude Code" line; commit messages are simple but specific, with no `Co-Authored-By` line (see code-standards.md). The placeholder commit was reworded to `9a3d5c5` (message only; `git diff` against `495dbbc` is empty) and the PR branch force-pushed with `--force-with-lease`. `main` untouched. Next: owner opens and merges the PR, then Claude syncs local `main` and deletes the branch.
+- 2026-12-06: The owner merged PR #1 (merge commit `ca16769`, head `9a3d5c5`) before the docs commit `cfd5908` was pushed, so `cfd5908` landed on the branch after the merge. That commit plus this correction go to `main` via PR #2. Lesson: check whether a PR is already merged before pushing more commits to its branch.
